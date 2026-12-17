@@ -46,8 +46,5 @@
       "example/**/*",
       "test/*"
     ]
-  },
-  "release": {
-    "extends": "@livingdocs/semantic-release-presets/npm-github"
   }
 }
