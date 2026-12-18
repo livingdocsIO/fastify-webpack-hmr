@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: self-hosted
+    timeout-minutes: 30
+    concurrency:
+      group: release
+      queue: max
+      cancel-in-progress: false
+    steps:
+      - uses: livingdocsIO/actions/wait-for-workflow@e25c951d8b92d0303c8195331a203ec6e949f3f8
+        timeout-minutes: 25
+        with:
+          workflow: test.yml
+
+      - uses: livingdocsIO/actions/checkout@e25c951d8b92d0303c8195331a203ec6e949f3f8
+      - uses: livingdocsIO/actions/setup-node@e25c951d8b92d0303c8195331a203ec6e949f3f8
+        with: { node-version: 24 }
+
+      - uses: livingdocsIO/actions/relcut@e25c951d8b92d0303c8195331a203ec6e949f3f8
+        with:
+          branches: main
+          publish: npm
